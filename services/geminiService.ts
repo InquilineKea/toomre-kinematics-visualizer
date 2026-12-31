@@ -2,10 +2,10 @@ import { GoogleGenAI, Type, Schema } from "@google/genai";
 import { StarData } from "../types";
 
 // Helper to create the AI client
-const createClient = () => {
-  const apiKey = process.env.API_KEY;
+const createClient = (apiKeyOverride?: string) => {
+  const apiKey = (apiKeyOverride || process.env.API_KEY || '').trim();
   if (!apiKey) {
-    throw new Error("API Key not found in environment variables");
+    throw new Error("No Gemini API key provided. Enter your key in the header to fetch live datasets.");
   }
   return new GoogleGenAI({ apiKey });
 };
@@ -62,9 +62,10 @@ const generateWithRetry = async (ai: GoogleGenAI, modelId: string, prompt: strin
 };
 
 export const fetchStellarData = async (
-  datasetType: 'local' | 'pleiades' | 'nyx' | 'omega_centauri' | 'halo_streams' | 'cygnus' | 'auriga' | 'radcliffe' | 'cygnus_rift' | 'named_stars'
+  datasetType: 'local' | 'pleiades' | 'nyx' | 'omega_centauri' | 'halo_streams' | 'cygnus' | 'auriga' | 'radcliffe' | 'cygnus_rift' | 'named_stars',
+  apiKeyOverride?: string
 ): Promise<StarData[]> => {
-  const ai = createClient();
+  const ai = createClient(apiKeyOverride);
   const modelId = "gemini-3-flash-preview"; 
 
   let prompt = "";
