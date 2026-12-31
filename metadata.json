@@ -1,0 +1,5 @@
+{
+  "name": "Toomre Kinematics Visualizer",
+  "description": "A scientific visualization tool for stellar kinematics, plotting stars on a Toomre Diagram (V vs sqrt(U² + W²)). Features data generation for the Local Neighborhood, Pleiades, and Nyx stream using Gemini AI.",
+  "requestFramePermissions": []
+}
